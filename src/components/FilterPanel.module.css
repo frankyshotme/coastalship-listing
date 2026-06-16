@@ -1,0 +1,209 @@
+/* Desktop sidebar */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 240px;
+  flex-shrink: 0;
+}
+
+.sidebarHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--color-teal);
+  margin-bottom: 1.25rem;
+}
+
+.panelTitle {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.resultCount {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-teal);
+  font-weight: 700;
+}
+
+.filterContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.filterLabel {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.select {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  font-size: 0.85rem;
+  padding: 0.5rem 0.65rem;
+  cursor: pointer;
+  width: 100%;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394a3b8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2rem;
+  font-family: inherit;
+}
+
+.select:focus {
+  outline: 2px solid var(--color-teal);
+  outline-offset: -2px;
+}
+
+.select option {
+  background: var(--color-surface-raised);
+}
+
+.priceLabelRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.priceDisplay {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-teal);
+  font-weight: 700;
+}
+
+.rangeGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.rangeLabel {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.range {
+  width: 100%;
+  accent-color: var(--color-teal);
+  cursor: pointer;
+  height: 4px;
+}
+
+.resetBtn {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+  align-self: flex-start;
+}
+
+.resetBtn:hover {
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+/* Mobile */
+.mobileBar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .sidebar {
+    display: none;
+  }
+
+  .mobileBar {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 1rem;
+  }
+
+  .mobileBarTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+  }
+
+  .resultCountMobile {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--color-text-secondary);
+  }
+
+  .mobileToggle {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.45rem 0.75rem;
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.15s;
+  }
+
+  .mobileToggle:focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+
+  .mobileToggleOpen {
+    border-color: var(--color-teal);
+    color: var(--color-teal);
+  }
+
+  .filterDot {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-teal);
+    border: 2px solid var(--color-navy-deep);
+  }
+
+  .mobileDrawer {
+    padding: 1rem 0 1.25rem;
+    border-top: 1px solid var(--color-border);
+  }
+}
